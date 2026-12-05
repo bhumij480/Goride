@@ -115,7 +115,7 @@
 
       <!-- WINDOW 2: EXPLORER SCREEN -->
       <div id="passengerExplorer" class="passenger-screen explorer-layout hidden">
-        <!-- Map Background -->
+        <!-- Fullscreen Map Background -->
         <div class="explorer-map-bg">
           <div class="map-art full-map" role="img" aria-label="Illustrative map preview showing nearby driver markers">
             <div class="map-grid"></div>
@@ -134,9 +134,14 @@
 
         <!-- Interactive Control Overlay -->
         <div class="explorer-overlay">
-          <button type="button" class="secondary-btn back-home-btn" id="backToHomeBtn">
-            <i class="fa-solid fa-arrow-left"></i> Back to home
-          </button>
+          <div class="explorer-top-bar">
+            <button type="button" class="secondary-btn back-home-btn" id="backToHomeBtn">
+              <i class="fa-solid fa-arrow-left"></i> Back to home
+            </button>
+            <div class="nearby-pill-badge">
+              <i class="fa-solid fa-car-side"></i> 3 drivers nearby
+            </div>
+          </div>
 
           <!-- Slidable & Collapsible Booking Slider Panel with Top-Right Arrow Toggle -->
           <section class="panel booking-panel floating-booking collapsed" id="bookingBottomSheet">
@@ -189,14 +194,6 @@
               <div id="rideStatus" class="status-box" aria-live="polite">Enter a destination to preview a ride request.</div>
             </div>
           </section>
-
-          <div class="panel floating-nearby">
-            <div class="nearby-summary">
-              <div class="nearby-icon"><i class="fa-solid fa-car-side"></i></div>
-              <div><strong>3 drivers nearby</strong><small>Illustrative positions</small></div>
-              <span class="live-badge"><i></i> Demo</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -324,7 +321,7 @@
     </footer>
   </main>
 
-  <!-- Mobile Bottom Navigation Bar (Fixed position so it never disappears on scroll) -->
+  <!-- Mobile Bottom Navigation Bar (Fixed) -->
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Bottom Navigation">
     <button class="mobile-nav-item active" id="navHomeBtn"><span><i class="fa-solid fa-house-chimney"></i></span> Home</button>
     <button class="mobile-nav-item" id="navExplorerBtn"><span><i class="fa-solid fa-map-location-dot"></i></span> Explorer</button>
