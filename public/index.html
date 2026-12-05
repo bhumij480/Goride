@@ -68,7 +68,7 @@
         <span class="nav-label">Passenger</span>
       </button>
       <button class="role-tab" data-view="driver">
-        <i class="fa-solid fa-steering-wheel"></i>
+        <i class="fa-solid fa-car"></i>
         <span class="nav-label">Driver</span>
       </button>
       <button class="role-tab" data-view="admin">
@@ -138,20 +138,19 @@
             <i class="fa-solid fa-arrow-left"></i> Back to home
           </button>
 
-          <!-- Slidable & Collapsible Booking Slider Panel -->
-          <section class="panel booking-panel floating-booking collapsible-slider" id="bookingBottomSheet">
-            <div class="sheet-handle-bar" id="sheetHandle" aria-label="Toggle or slide booking panel">
-              <div class="sheet-indicator"></div>
-              <span class="sheet-title-toggle"><i class="fa-solid fa-chevron-up" id="sliderChevron"></i> Booking Panel</span>
-            </div>
-            <div class="slider-content-wrap">
-              <div class="panel-heading">
-                <div>
-                  <p class="eyebrow">PASSENGER</p>
-                  <h2>Where to?</h2>
-                </div>
-                <span class="round-icon"><i class="fa-solid fa-location-crosshairs"></i></span>
+          <!-- Slidable & Collapsible Booking Slider Panel with Top-Right Arrow Toggle -->
+          <section class="panel booking-panel floating-booking collapsed" id="bookingBottomSheet">
+            <div class="slider-header-bar" id="sheetHandle">
+              <div class="slider-title-area">
+                <p class="eyebrow">PASSENGER</p>
+                <h2>Where to?</h2>
               </div>
+              <button type="button" class="slider-toggle-arrow" id="sliderToggleBtn" aria-label="Toggle booking panel">
+                <i class="fa-solid fa-chevron-up" id="sliderChevron"></i>
+              </button>
+            </div>
+            
+            <div class="slider-content-wrap">
               <form id="bookingForm">
                 <label class="field-label" for="pickup">Pickup location</label>
                 <div class="input-wrap">
@@ -428,13 +427,13 @@
       sideHomeBtn?.addEventListener('click', showHome);
       sideExplorerBtn?.addEventListener('click', showExplorer);
 
-      // Collapsible & Slidable booking slider panel toggle
+      // Collapsible slider panel toggle via top-right arrow or header click
       sheetHandle?.addEventListener('click', () => {
         bookingBottomSheet?.classList.toggle('collapsed');
         if(bookingBottomSheet?.classList.contains('collapsed')) {
-          sliderChevron?.classList.replace('fa-chevron-up', 'fa-chevron-down');
-        } else {
           sliderChevron?.classList.replace('fa-chevron-down', 'fa-chevron-up');
+        } else {
+          sliderChevron?.classList.replace('fa-chevron-up', 'fa-chevron-down');
         }
       });
 
