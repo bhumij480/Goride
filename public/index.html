@@ -44,26 +44,39 @@
     </div>
   </header>
 
-  <!-- Desktop Collapsible Sidebar -->
+  <!-- Desktop Collapsible Sidebar (Home & Explorer Toggle) -->
   <aside class="collapsible-sidebar" id="desktopSidebar" aria-label="Sidebar Navigation">
     <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle Sidebar">
       <i class="fa-solid fa-bars" id="sidebarToggleIcon"></i>
-      <span class="nav-label">Collapse</span>
+      <span class="nav-label">Menu</span>
     </button>
-    <nav class="role-tabs desktop-role-tabs" id="roleTabsDesktop" aria-label="Choose application view">
+    <nav class="sidebar-nav" id="sidebarNav">
+      <button class="sidebar-nav-item active" id="sideHomeBtn">
+        <i class="fa-solid fa-house"></i>
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="sidebar-nav-item" id="sideExplorerBtn">
+        <i class="fa-solid fa-compass"></i>
+        <span class="nav-label">Explorer</span>
+      </button>
+    </nav>
+
+    <!-- Role Views in Sidebar bottom or separate section -->
+    <div class="sidebar-roles">
+      <small class="nav-label sidebar-section-title">Views</small>
       <button class="role-tab active" data-view="passenger">
-        <span><i class="fa-solid fa-location-crosshairs"></i></span>
+        <i class="fa-solid fa-location-crosshairs"></i>
         <span class="nav-label">Passenger</span>
       </button>
       <button class="role-tab" data-view="driver">
-        <span><i class="fa-solid fa-car"></i></span>
+        <i class="fa-solid fa-car"></i>
         <span class="nav-label">Driver</span>
       </button>
       <button class="role-tab" data-view="admin">
-        <span><i class="fa-solid fa-gear"></i></span>
+        <i class="fa-solid fa-gear"></i>
         <span class="nav-label">Admin</span>
       </button>
-    </nav>
+    </div>
   </aside>
 
   <main class="shell" id="mainShell">
@@ -78,13 +91,6 @@
         <div><strong>Ride smarter</strong><small>Book, track and travel</small></div>
       </div>
     </section>
-
-    <!-- Fallback Role Tabs for Mobile -->
-    <nav class="role-tabs mobile-role-tabs" id="roleTabsMobile" aria-label="Choose application view">
-      <button class="role-tab active" data-view="passenger"><span><i class="fa-solid fa-location-crosshairs"></i></span> Passenger</button>
-      <button class="role-tab" data-view="driver"><span><i class="fa-solid fa-car"></i></span> Driver</button>
-      <button class="role-tab" data-view="admin"><span><i class="fa-solid fa-gear"></i></span> Admin</button>
-    </nav>
 
     <section id="passengerView" class="view active">
       <!-- WINDOW 1: HOME SCREEN -->
@@ -108,7 +114,7 @@
         </section>
       </div>
 
-      <!-- WINDOW 2: EXPLORER SCREEN (FULL SCREEN MAP + BOOKING INTERFACE) -->
+      <!-- WINDOW 2: EXPLORER SCREEN (FULL SCREEN MAP + COLLAPSIBLE SLIDER INTERFACE) -->
       <div id="passengerExplorer" class="passenger-screen explorer-layout hidden">
         <!-- Map Background -->
         <div class="explorer-map-bg">
@@ -127,58 +133,63 @@
           </div>
         </div>
 
-        <!-- Interactive Control Overlay -->
+        <!-- Interactive Control Overlay (Slidable / Collapsible Panel) -->
         <div class="explorer-overlay">
           <button type="button" class="secondary-btn back-home-btn" id="backToHomeBtn">
             <i class="fa-solid fa-arrow-left"></i> Back to home
           </button>
 
-          <!-- Bottom Sheet / Shutter Gate for Booking -->
-          <section class="panel booking-panel floating-booking" id="bookingBottomSheet">
-            <div class="sheet-handle" id="sheetHandle" aria-label="Pull up or toggle booking panel"></div>
-            <div class="panel-heading">
-              <div>
-                <p class="eyebrow">PASSENGER</p>
-                <h2>Where to?</h2>
-              </div>
-              <span class="round-icon"><i class="fa-solid fa-location-crosshairs"></i></span>
+          <!-- Slidable & Collapsible Booking Slider Panel -->
+          <section class="panel booking-panel floating-booking collapsible-slider" id="bookingBottomSheet">
+            <div class="sheet-handle-bar" id="sheetHandle" aria-label="Toggle or slide booking panel">
+              <div class="sheet-indicator"></div>
+              <span class="sheet-title-toggle"><i class="fa-solid fa-sliders"></i> Booking Panel</span>
             </div>
-            <form id="bookingForm">
-              <label class="field-label" for="pickup">Pickup location</label>
-              <div class="input-wrap">
-                <span class="field-dot pickup-dot"></span>
-                <input id="pickup" value="Biratnagar, Traffic Chowk" required>
-              </div>
-              <div class="route-line"></div>
-              <label class="field-label" for="destination">Destination</label>
-              <div class="input-wrap">
-                <span class="field-dot destination-dot"></span>
-                <input id="destination" placeholder="Enter your destination" required>
-              </div>
-              <div class="form-row">
+            <div class="slider-content-wrap">
+              <div class="panel-heading">
                 <div>
-                  <label class="field-label" for="vehicleType">Ride type</label>
-                  <select id="vehicleType">
-                    <option value="Bike">Bike</option>
-                    <option value="Auto">Auto / E-rickshaw</option>
-                    <option value="Car">Car</option>
-                  </select>
+                  <p class="eyebrow">PASSENGER</p>
+                  <h2>Where to?</h2>
                 </div>
-                <div>
-                  <label class="field-label" for="paymentMethod">Payment</label>
-                  <select id="paymentMethod"><option>Cash</option><option>Digital payment</option></select>
+                <span class="round-icon"><i class="fa-solid fa-location-crosshairs"></i></span>
+              </div>
+              <form id="bookingForm">
+                <label class="field-label" for="pickup">Pickup location</label>
+                <div class="input-wrap">
+                  <span class="field-dot pickup-dot"></span>
+                  <input id="pickup" value="Biratnagar, Traffic Chowk" required>
                 </div>
-              </div>
-              <div class="estimate">
-                <div><small>Estimated fare</small><strong id="fare">NPR 120–160</strong></div>
-                <span>Indicative only</span>
-              </div>
-              <button class="primary-btn" type="submit">
-                Find a ride <span><i class="fa-solid fa-arrow-right"></i></span>
-              </button>
-              <p class="fine-print">Local demo: records stay in this browser; no driver is contacted and no payment is made.</p>
-            </form>
-            <div id="rideStatus" class="status-box" aria-live="polite">Enter a destination to preview a ride request.</div>
+                <div class="route-line"></div>
+                <label class="field-label" for="destination">Destination</label>
+                <div class="input-wrap">
+                  <span class="field-dot destination-dot"></span>
+                  <input id="destination" placeholder="Enter your destination" required>
+                </div>
+                <div class="form-row">
+                  <div>
+                    <label class="field-label" for="vehicleType">Ride type</label>
+                    <select id="vehicleType">
+                      <option value="Bike">Bike</option>
+                      <option value="Auto">Auto / E-rickshaw</option>
+                      <option value="Car">Car</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="paymentMethod">Payment</label>
+                    <select id="paymentMethod"><option>Cash</option><option>Digital payment</option></select>
+                  </div>
+                </div>
+                <div class="estimate">
+                  <div><small>Estimated fare</small><strong id="fare">NPR 120–160</strong></div>
+                  <span>Indicative only</span>
+                </div>
+                <button class="primary-btn" type="submit">
+                  Find a ride <span><i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <p class="fine-print">Local demo: records stay in this browser; no driver is contacted and no payment is made.</p>
+              </form>
+              <div id="rideStatus" class="status-box" aria-live="polite">Enter a destination to preview a ride request.</div>
+            </div>
           </section>
 
           <div class="panel floating-nearby">
@@ -364,11 +375,14 @@
       const openBtn = document.getElementById('openExplorerBtn');
       const backBtn = document.getElementById('backToHomeBtn');
       const brandLink = document.getElementById('brandHomeLink');
-      const roleTabsDesktop = document.querySelectorAll('#roleTabsDesktop .role-tab');
-      const roleTabsMobile = document.querySelectorAll('#roleTabsMobile .role-tab');
+      
+      const roleTabs = document.querySelectorAll('.role-tab');
       
       const navHomeBtn = document.getElementById('navHomeBtn');
       const navExplorerBtn = document.getElementById('navExplorerBtn');
+      const sideHomeBtn = document.getElementById('sideHomeBtn');
+      const sideExplorerBtn = document.getElementById('sideExplorerBtn');
+
       const bookingBottomSheet = document.getElementById('bookingBottomSheet');
       const sheetHandle = document.getElementById('sheetHandle');
       
@@ -384,16 +398,22 @@
         document.body.classList.remove('explorer-active');
         explorerScreen.classList.add('hidden');
         homeScreen.classList.remove('hidden');
+        
         if(navHomeBtn) navHomeBtn.classList.add('active');
         if(navExplorerBtn) navExplorerBtn.classList.remove('active');
+        if(sideHomeBtn) sideHomeBtn.classList.add('active');
+        if(sideExplorerBtn) sideExplorerBtn.classList.remove('active');
       }
 
       function showExplorer() {
         document.body.classList.add('explorer-active');
         homeScreen.classList.add('hidden');
         explorerScreen.classList.remove('hidden');
+        
         if(navExplorerBtn) navExplorerBtn.classList.add('active');
         if(navHomeBtn) navHomeBtn.classList.remove('active');
+        if(sideExplorerBtn) sideExplorerBtn.classList.add('active');
+        if(sideHomeBtn) sideHomeBtn.classList.remove('active');
       }
 
       openBtn?.addEventListener('click', showExplorer);
@@ -405,24 +425,24 @@
 
       navHomeBtn?.addEventListener('click', showHome);
       navExplorerBtn?.addEventListener('click', showExplorer);
+      sideHomeBtn?.addEventListener('click', showHome);
+      sideExplorerBtn?.addEventListener('click', showExplorer);
 
+      // Collapsible & Slidable booking slider panel toggle
       sheetHandle?.addEventListener('click', () => {
-        bookingBottomSheet?.classList.toggle('expanded');
+        bookingBottomSheet?.classList.toggle('collapsed');
       });
 
-      const allRoleTabs = [...roleTabsDesktop, ...roleTabsMobile];
-      allRoleTabs.forEach(tab => {
+      roleTabs.forEach(tab => {
         tab.addEventListener('click', () => {
           const viewName = tab.dataset.view;
-          allRoleTabs.forEach(t => {
+          roleTabs.forEach(t => {
             if(t.dataset.view === viewName) t.classList.add('active');
             else t.classList.remove('active');
           });
 
           if (viewName !== 'passenger') {
             document.body.classList.remove('explorer-active');
-          } else if (!explorerScreen.classList.contains('hidden')) {
-            document.body.classList.add('explorer-active');
           }
         });
       });
