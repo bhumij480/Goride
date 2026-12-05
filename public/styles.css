@@ -221,7 +221,7 @@ footer{display:flex;justify-content:space-between;color:#9aa4b3;font-size:10px;p
 .profile-dropdown-item:hover{background:#fff5f5}
 
 /* =========================================================
-   MOBILE BOTTOM NAVIGATION BAR (Fixed so it never disappears)
+   MOBILE BOTTOM NAVIGATION BAR (Fixed)
    ========================================================= */
 .mobile-bottom-nav{display:none}
 
@@ -263,7 +263,7 @@ footer{display:flex;justify-content:space-between;color:#9aa4b3;font-size:10px;p
 }
 
 /* =========================================================
-   TWO-WINDOW PASSENGER UI & COLLAPSIBLE/SLIDABLE PANEL
+   EXPLORER SLIDER & 60% HEIGHT SCROLLABLE PAGE BEHAVIOR
    ========================================================= */
 .home-hero-panel{padding:28px;margin-bottom:16px}
 .home-cta-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -277,23 +277,92 @@ body.explorer-active .mobile-bottom-nav,
 body.explorer-active #mainFooter{display:none}
 body.explorer-active .shell{max-width:100%;padding:0;margin:0}
 
-.sheet-handle-bar{display:none}
+.floating-booking{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -10px 30px rgba(16, 27, 45, 0.15);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), max-height 0.3s ease;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px 24px;
+  max-height: 60vh; /* Opens to 60% from bottom */
+}
+
+.floating-booking.collapsed{
+  max-height: 85px;
+  overflow: hidden;
+  padding-bottom: 20px;
+}
+
+.slider-header-bar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.slider-title-area h2{
+  font-size: 19px;
+  margin: 0;
+  color: var(--navy);
+  letter-spacing: -0.5px;
+}
+
+.slider-toggle-arrow{
+  background: var(--mint);
+  color: var(--green);
+  border: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.slider-toggle-arrow:hover{
+  background: #d4f2e2;
+  transform: scale(1.05);
+}
+
+.slider-content-wrap{
+  overflow-y: auto;
+  max-height: calc(60vh - 100px);
+  padding-right: 4px;
+  margin-top: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.slider-content-wrap::-webkit-scrollbar{
+  width: 6px;
+}
+
+.slider-content-wrap::-webkit-scrollbar-thumb{
+  background: #cbd5e1;
+  border-radius: 4px;
+}
 
 @media (min-width: 769px) {
   .explorer-layout{display:grid;grid-template-columns:400px 1fr;width:100vw;height:calc(100vh - 70px);background:#fff}
-  .explorer-overlay{order:1;height:100%;overflow-y:auto;background:#ffffff;border-right:1px solid var(--line);padding:20px 24px;display:flex;flex-direction:column;gap:14px;z-index:10}
-  
-  .floating-booking.collapsible-slider{transition:transform 0.25s ease, max-height 0.25s ease;overflow:hidden}
-  .floating-booking.collapsible-slider.collapsed .slider-content-wrap{display:none}
-  .floating-booking.collapsible-slider.collapsed{padding-bottom:8px}
+  .explorer-overlay{order:1;height:100%;position:relative;background:#ffffff;border-right:1px solid var(--line);padding:24px;display:flex;flex-direction:column;justify-content:flex-end}
 
-  .sheet-handle-bar{display:flex;align-items:center;justify-content:space-between;background:#f0f3f7;padding:6px 10px;border-radius:7px;cursor:pointer;margin-bottom:12px;font-size:11px;font-weight:700;color:var(--muted)}
-  .sheet-indicator{width:28px;height:4px;background:#cbd5e1;border-radius:4px;margin:0 auto}
+  .floating-booking{position:relative;bottom:auto;left:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(16, 27, 45, 0.08)}
+  .floating-booking.collapsed{max-height:75px}
+  .slider-content-wrap{max-height:48vh}
 
-  .back-home-btn{align-self:flex-start;background:#f5f7fa;border:1px solid var(--line);padding:7px 12px;min-height:34px}
-  .back-home-btn:hover{background:#e9edf2}
-  .floating-booking{border:0;padding:0;box-shadow:none;border-radius:0}
-  .floating-nearby{margin-top:auto;background:#f7f9fb;border:1px solid var(--line);padding:12px 14px;border-radius:11px}
+  .back-home-btn{align-self:flex-start;background:#f5f7fa;border:1px solid var(--line);padding:7px 12px;min-height:34px;margin-bottom:auto}
+  .floating-nearby{margin-top:14px;background:#f7f9fb;border:1px solid var(--line);padding:12px 14px;border-radius:11px}
   .floating-nearby .nearby-summary{padding:0}
   .floating-nearby .live-badge{margin-left:auto}
   .explorer-map-bg{order:2;position:relative;height:100%;width:100%}
@@ -318,14 +387,6 @@ body.explorer-active .shell{max-width:100%;padding:0;margin:0}
   
   .back-home-btn{position:absolute;top:10px;left:10px;z-index:20;background:#ffffff;border-radius:20px;padding:6px 14px;min-height:34px;box-shadow:0 4px 12px #101b2d20}
   
-  .floating-booking{margin-top:auto;background:#ffffff;border:0;border-radius:20px 20px 0 0;padding:8px 16px 20px;max-height:70vh;overflow-y:auto;box-shadow:0 -10px 25px #101b2d1f;transition:transform 0.25s ease}
-  .floating-booking.collapsed .slider-content-wrap{display:none}
-  .floating-booking.collapsed{max-height:55px;overflow:hidden}
-
-  .sheet-handle-bar{display:block;cursor:pointer;padding:4px 0 10px}
-  .sheet-indicator{width:34px;height:4px;background:#dce2ea;border-radius:4px;margin:0 auto}
-  .sheet-title-toggle{display:none}
-
   .floating-nearby{display:none}
   .shell{padding:24px 14px 16px}
   .topbar{height:60px;padding:0 10px}
