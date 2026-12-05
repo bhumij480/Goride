@@ -254,6 +254,6 @@ function render(){
   passengerQrCard.innerHTML=passengerQr?`<h3>Driver payment QR code</h3><p>Payment is not verified by this demo app.</p><img src="${passengerQr}" alt="Driver payment QR" style="display:block;width:190px;max-width:100%;height:auto;margin:12px auto;background:white;padding:8px;border:1px solid #ddd;border-radius:10px">`:paidRide?`<h3>Driver payment QR code</h3><p>The driver has not uploaded a QR image.</p>`:"";
   document.getElementById("clearLocal").onclick=()=>{if(confirm("Delete all GoRide demo data stored in this browser? This cannot be undone.")){localStorage.removeItem(KEY);db={...initial,applications:[],rides:[]};save();setStatus("Local demo data cleared.");}};
 }
-$("profileBtn").addEventListener("click",()=>$("profileDialog").showModal());
+if ($("profileBtn") && $("profileDialog")) $("profileBtn").addEventListener("click",()=>$("profileDialog").showModal());
 updateFare();
 render();

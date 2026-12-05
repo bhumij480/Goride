@@ -3,35 +3,122 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b2d">
-  <title>GoRide — Ride booking prototype</title>
+  <meta name="theme-color" content="#3c2696">
+  <title>GoRide — Move freely. Go anywhere.</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
+  <!-- Scenic Twilight Mountain & Highway Atmospheric Backdrop -->
+  <div class="scenic-backdrop" aria-hidden="true">
+    <svg class="scenic-svg" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0.2" y2="1">
+          <stop offset="0%" stop-color="#3c2c8e"/>
+          <stop offset="32%" stop-color="#6948b8"/>
+          <stop offset="58%" stop-color="#b483d4"/>
+          <stop offset="78%" stop-color="#e5b8dc"/>
+          <stop offset="100%" stop-color="#e5e3f8" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="duskGlow" cx="62%" cy="32%" r="48%">
+          <stop offset="0%" stop-color="#ffd5e8" stop-opacity="0.72"/>
+          <stop offset="45%" stop-color="#c698ea" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#3c2c8e" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4e4b9b"/>
+          <stop offset="100%" stop-color="#7668ba" stop-opacity="0.4"/>
+        </linearGradient>
+        <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2b2668"/>
+          <stop offset="100%" stop-color="#4e4198" stop-opacity="0.85"/>
+        </linearGradient>
+        <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#191645"/>
+          <stop offset="100%" stop-color="#2f2568" stop-opacity="0.95"/>
+        </linearGradient>
+        <linearGradient id="roadSurface" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2c245a"/>
+          <stop offset="55%" stop-color="#44357e"/>
+          <stop offset="100%" stop-color="#1e1945"/>
+        </linearGradient>
+        <linearGradient id="mistFade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e5e3f8" stop-opacity="0"/>
+          <stop offset="65%" stop-color="#e5e3f8" stop-opacity="0.78"/>
+          <stop offset="100%" stop-color="#e8e5f9" stop-opacity="1"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Dusk Sky -->
+      <rect width="1440" height="720" fill="url(#skyGrad)"/>
+      <rect width="1440" height="560" fill="url(#duskGlow)"/>
+
+      <!-- Far Snow-Capped Alpine Range -->
+      <path d="M-40 370 L110 285 L225 330 L370 225 L505 290 L660 195 L790 265 L920 155 L1075 245 L1210 170 L1340 250 L1480 205 L1480 540 L-40 540 Z" fill="url(#mtnFar)"/>
+      <!-- Snow Highlights -->
+      <path d="M920 155 L975 198 L935 196 L915 215 L895 190 Z" fill="#f3ecff" opacity="0.75"/>
+      <path d="M660 195 L710 232 L675 230 L655 244 L635 224 Z" fill="#f3ecff" opacity="0.65"/>
+      <path d="M1210 170 L1255 205 L1225 204 L1208 218 L1190 198 Z" fill="#f3ecff" opacity="0.65"/>
+      <path d="M370 225 L415 256 L382 254 L362 270 L345 250 Z" fill="#f3ecff" opacity="0.5"/>
+
+      <!-- Mid Mountain Ridges -->
+      <path d="M-40 420 L160 315 L320 370 L510 280 L690 355 L880 260 L1080 340 L1270 265 L1480 335 L1480 580 L-40 580 Z" fill="url(#mtnMid)"/>
+
+      <!-- Foreground Slopes -->
+      <path d="M-40 460 Q260 385 560 440 T1160 390 L1480 420 L1480 650 L-40 650 Z" fill="url(#mtnNear)" opacity="0.88"/>
+
+      <!-- Winding Scenic Highway -->
+      <path d="M610 432 C760 432, 920 425, 1140 455 C1280 474, 1390 500, 1480 520 L1480 640 C1220 595, 970 535, 760 475 C670 450, 620 440, 610 432 Z" fill="url(#roadSurface)" opacity="0.92"/>
+      <!-- Center Highway Dashes -->
+      <path d="M680 444 C850 455, 1080 485, 1450 560" fill="none" stroke="#f7d694" stroke-width="3" stroke-dasharray="16 14" stroke-linecap="round" opacity="0.72"/>
+
+      <!-- Sleek Silhouette Sedan on the Right Ridge -->
+      <g transform="translate(1055, 382) scale(1.05)">
+        <ellipse cx="115" cy="64" rx="108" ry="11" fill="#0d0a26" opacity="0.55"/>
+        <path d="M22 44 C35 28, 66 15, 108 14 C146 13, 178 24, 204 38 L224 44 C228 46, 229 55, 222 57 L19 57 C12 56, 14 48, 22 44 Z" fill="#1b193d"/>
+        <path d="M58 29 C76 19, 108 18, 136 19 C155 20, 174 27, 186 35 L52 35 Z" fill="#8f83d8" opacity="0.55"/>
+        <circle cx="56" cy="57" r="14" fill="#100e29" stroke="#6d5fd4" stroke-width="2.5"/>
+        <circle cx="56" cy="57" r="6" fill="#9a8fe8"/>
+        <circle cx="176" cy="57" r="14" fill="#100e29" stroke="#6d5fd4" stroke-width="2.5"/>
+        <circle cx="176" cy="57" r="6" fill="#9a8fe8"/>
+        <!-- Taillight glow -->
+        <rect x="20" y="42" width="16" height="4" rx="2" fill="#ff6b9d"/>
+        <rect x="206" y="43" width="14" height="4" rx="2" fill="#e8e2ff" opacity="0.9"/>
+      </g>
+
+      <!-- Bottom Atmospheric Lavender Mist Blend -->
+      <rect y="400" width="1440" height="320" fill="url(#mistFade)"/>
+    </svg>
+  </div>
+
   <header class="topbar">
     <a class="brand" href="#" id="brandHomeLink" aria-label="GoRide home">
-      <span class="brand-mark"><i class="fa-solid fa-g"></i></span>
-      <span>go<span class="brand-accent">ride</span></span>
+      <span class="brand-mark">
+        <i class="fa-solid fa-mountain-sun"></i>
+      </span>
+      <span class="brand-text">
+        <span class="brand-title">go<span class="brand-accent">ride</span></span>
+        <small class="brand-tagline">Go Further Together</small>
+      </span>
     </a>
-    
+
     <div class="topbar-right">
       <span class="prototype-pill"><i></i> Local storage</span>
-      
+
       <!-- Profile Dropdown Container -->
       <div class="profile-dropdown-container">
-        <button class="avatar" id="profileBtn" aria-label="Profile" aria-expanded="false">D</button>
-        
+        <button class="avatar" id="profileBtn" aria-label="Profile" aria-expanded="false">E</button>
+
         <!-- Custom Dropdown Menu -->
         <div id="profileDropdown" class="profile-dropdown hidden">
           <div class="profile-dropdown-header">
-            <div class="avatar-large" id="dropdownAvatar">D</div>
+            <div class="avatar-large" id="dropdownAvatar">E</div>
             <div>
-              <strong id="dropdownUserName">David Miller</strong>
+              <strong id="dropdownUserName">Explorer</strong>
               <small>Local Account</small>
             </div>
           </div>
@@ -56,7 +143,7 @@
         <span class="nav-label">Home</span>
       </button>
       <button class="sidebar-nav-item" id="sideExplorerBtn">
-        <i class="fa-solid fa-map-location-dot"></i>
+        <i class="fa-solid fa-compass"></i>
         <span class="nav-label">Explorer</span>
       </button>
     </nav>
@@ -80,34 +167,101 @@
 
   <main class="shell" id="mainShell">
     <section class="intro" id="mainIntro">
-      <div>
-        <p class="eyebrow">YOUR CITY. YOUR RIDE.</p>
-        <h1>Move freely.<br><span>Go anywhere.</span></h1>
-        <p class="intro-copy">A simple way to get where you're going.</p>
+      <div class="intro-greeting">
+        <p class="eyebrow intro-eyebrow">YOUR CITY · YOUR RIDE</p>
+        <h1 id="heroGreeting">Good evening,<br><span>Explorer</span></h1>
+        <p class="intro-copy">Move freely across the city with verified local riders.</p>
       </div>
       <div class="intro-stat">
-        <span class="stat-icon"><i class="fa-solid fa-arrow-trend-up"></i></span>
-        <div><strong>Ride smarter</strong><small>Book, track and travel</small></div>
+        <span class="stat-icon"><i class="fa-solid fa-route"></i></span>
+        <div><strong>Ride smarter</strong><small>Book, track &amp; travel</small></div>
       </div>
     </section>
 
     <section id="passengerView" class="view active">
       <!-- WINDOW 1: HOME SCREEN -->
       <div id="passengerHome" class="passenger-screen active">
+        <!-- Quick Destination Search Strip -->
+        <form id="quickSearchForm" class="search-glass-bar">
+          <span class="search-leading-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input id="quickDestinationInput" type="text" placeholder="Where do you want to go?" aria-label="Where do you want to go?">
+          <button type="submit" class="search-send-btn" id="quickGoBtn" aria-label="Search destination on map">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+
+        <!-- Primary Book a Ride Banner Card -->
         <div class="panel home-hero-panel">
           <div class="home-cta-wrap">
-            <div>
+            <div class="home-cta-copy">
               <p class="eyebrow">PASSENGER</p>
               <h2>Ready when you are</h2>
               <p class="home-subcopy">Set your pickup and destination on the live city map.</p>
             </div>
             <button type="button" class="primary-btn home-book-btn" id="openExplorerBtn">
-              Book a ride <span><i class="fa-solid fa-arrow-right"></i></span>
+              <span>Book a ride</span>
+              <span class="cta-chevron"><i class="fa-solid fa-chevron-right"></i></span>
             </button>
           </div>
         </div>
+
+        <!-- Explore Nearby Glass Map Preview Card -->
+        <section class="panel explore-nearby-card">
+          <div class="explore-card-header">
+            <div class="explore-title-wrap">
+              <span class="explore-icon"><i class="fa-solid fa-map"></i></span>
+              <h2>Explore Nearby</h2>
+            </div>
+            <button type="button" class="text-link-btn" id="exploreSeeAllBtn">
+              Open map <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <div class="explore-map-preview" id="explorePreviewCanvas" role="button" tabindex="0" aria-label="Open live city map explorer">
+            <div class="preview-map-roads">
+              <div class="preview-river"></div>
+              <div class="preview-road pr-1"></div>
+              <div class="preview-road pr-2"></div>
+              <div class="preview-road pr-3"></div>
+            </div>
+            <span class="preview-pin pin-camera"><i class="fa-solid fa-location-dot"></i></span>
+            <span class="preview-pin pin-peak"><i class="fa-solid fa-mountain"></i></span>
+            <span class="preview-pin pin-hub"><i class="fa-solid fa-car-side"></i></span>
+            <span class="preview-you-pulse"><span></span></span>
+            <div class="preview-callout">
+              <span class="callout-thumb"><i class="fa-solid fa-map-pin"></i></span>
+              <strong>Traffic Chowk</strong>
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+
+            <div class="preview-route-footer">
+              <div class="route-summary">
+                <strong>Biratnagar City</strong>
+                <small><i class="fa-solid fa-star"></i> 4.8 (1.2k+) · Live GPS map</small>
+              </div>
+              <button type="button" class="directions-pill-btn" id="exploreDirectionsBtn">
+                <i class="fa-solid fa-paper-plane"></i> Get Directions
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Travel Safe, Travel Smart Banner -->
+        <section class="panel safety-banner-card" id="travelSafeCard">
+          <div class="safety-left">
+            <span class="safety-shield"><i class="fa-solid fa-shield-halved"></i></span>
+            <div>
+              <strong>Travel Safe, Travel Smart</strong>
+              <small>Real-time tracking &amp; admin-verified drivers</small>
+            </div>
+          </div>
+          <button type="button" class="circle-arrow-btn" id="travelSafeBtn" aria-label="Open ride explorer">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </section>
+
         <section class="feature-strip">
-          <div><b>01</b><span><strong>Choose your ride</strong><small>Set pickup & destination</small></span></div>
+          <div><b>01</b><span><strong>Choose your ride</strong><small>Set pickup &amp; destination</small></span></div>
           <div><b>02</b><span><strong>Meet your driver</strong><small>See driver details</small></span></div>
           <div><b>03</b><span><strong>Reach safely</strong><small>Complete your trip</small></span></div>
         </section>
@@ -154,7 +308,7 @@
                 <i class="fa-solid fa-chevron-up" id="sliderChevron"></i>
               </button>
             </div>
-            
+
             <div class="slider-content-wrap">
               <form id="bookingForm">
                 <label class="field-label" for="pickup">Pickup location</label>
@@ -324,14 +478,14 @@
   <!-- Mobile Bottom Navigation Bar (Fixed) -->
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Bottom Navigation">
     <button class="mobile-nav-item active" id="navHomeBtn"><span><i class="fa-solid fa-house-chimney"></i></span> Home</button>
-    <button class="mobile-nav-item" id="navExplorerBtn"><span><i class="fa-solid fa-map-location-dot"></i></span> Explorer</button>
+    <button class="mobile-nav-item" id="navExplorerBtn"><span><i class="fa-solid fa-compass"></i></span> Explorer</button>
   </nav>
 
   <dialog id="applicationReviewDialog" class="modal review-modal">
     <form method="dialog"><button class="modal-close" aria-label="Close">×</button></form>
     <div id="applicationReviewContent"></div>
   </dialog>
-  
+
   <dialog id="applicationDialog" class="modal">
     <form id="applicationForm">
       <button type="button" class="modal-close" id="closeApplication" aria-label="Close">×</button>
@@ -370,9 +524,16 @@
       const openBtn = document.getElementById('openExplorerBtn');
       const backBtn = document.getElementById('backToHomeBtn');
       const brandLink = document.getElementById('brandHomeLink');
-      
+      const exploreSeeAllBtn = document.getElementById('exploreSeeAllBtn');
+      const exploreDirectionsBtn = document.getElementById('exploreDirectionsBtn');
+      const explorePreviewCanvas = document.getElementById('explorePreviewCanvas');
+      const travelSafeBtn = document.getElementById('travelSafeBtn');
+      const quickSearchForm = document.getElementById('quickSearchForm');
+      const quickDestinationInput = document.getElementById('quickDestinationInput');
+      const destinationInput = document.getElementById('destination');
+
       const roleTabs = document.querySelectorAll('.role-tab');
-      
+
       const navHomeBtn = document.getElementById('navHomeBtn');
       const navExplorerBtn = document.getElementById('navExplorerBtn');
       const sideHomeBtn = document.getElementById('sideHomeBtn');
@@ -381,7 +542,7 @@
       const bookingBottomSheet = document.getElementById('bookingBottomSheet');
       const sheetHandle = document.getElementById('sheetHandle');
       const sliderChevron = document.getElementById('sliderChevron');
-      
+
       const desktopSidebar = document.getElementById('desktopSidebar');
       const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
 
@@ -394,25 +555,59 @@
         document.body.classList.remove('explorer-active');
         explorerScreen.classList.add('hidden');
         homeScreen.classList.remove('hidden');
-        
-        if(navHomeBtn) navHomeBtn.classList.add('active');
-        if(navExplorerBtn) navExplorerBtn.classList.remove('active');
-        if(sideHomeBtn) sideHomeBtn.classList.add('active');
-        if(sideExplorerBtn) sideExplorerBtn.classList.remove('active');
+
+        if (navHomeBtn) navHomeBtn.classList.add('active');
+        if (navExplorerBtn) navExplorerBtn.classList.remove('active');
+        if (sideHomeBtn) sideHomeBtn.classList.add('active');
+        if (sideExplorerBtn) sideExplorerBtn.classList.remove('active');
       }
 
-      function showExplorer() {
+      function expandBookingSheet() {
+        if (bookingBottomSheet?.classList.contains('collapsed')) {
+          bookingBottomSheet.classList.remove('collapsed');
+          sliderChevron?.classList.replace('fa-chevron-up', 'fa-chevron-down');
+        }
+      }
+
+      function showExplorer(expandSheet) {
         document.body.classList.add('explorer-active');
         homeScreen.classList.add('hidden');
         explorerScreen.classList.remove('hidden');
-        
-        if(navExplorerBtn) navExplorerBtn.classList.add('active');
-        if(navHomeBtn) navHomeBtn.classList.remove('active');
-        if(sideExplorerBtn) sideExplorerBtn.classList.add('active');
-        if(sideHomeBtn) sideHomeBtn.classList.remove('active');
+
+        if (navExplorerBtn) navExplorerBtn.classList.add('active');
+        if (navHomeBtn) navHomeBtn.classList.remove('active');
+        if (sideExplorerBtn) sideExplorerBtn.classList.add('active');
+        if (sideHomeBtn) sideHomeBtn.classList.remove('active');
+
+        if (expandSheet === true) expandBookingSheet();
       }
 
-      openBtn?.addEventListener('click', showExplorer);
+      openBtn?.addEventListener('click', () => showExplorer(true));
+      exploreSeeAllBtn?.addEventListener('click', () => showExplorer(false));
+      exploreDirectionsBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showExplorer(true);
+      });
+      explorePreviewCanvas?.addEventListener('click', () => showExplorer(false));
+      explorePreviewCanvas?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          showExplorer(false);
+        }
+      });
+      travelSafeBtn?.addEventListener('click', () => showExplorer(false));
+
+      quickSearchForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = quickDestinationInput?.value.trim() || '';
+        if (destinationInput && val) {
+          destinationInput.value = val;
+          destinationInput.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        showExplorer(true);
+        destinationInput?.focus();
+      });
+
       backBtn?.addEventListener('click', showHome);
       brandLink?.addEventListener('click', (e) => {
         e.preventDefault();
@@ -420,14 +615,14 @@
       });
 
       navHomeBtn?.addEventListener('click', showHome);
-      navExplorerBtn?.addEventListener('click', showExplorer);
+      navExplorerBtn?.addEventListener('click', () => showExplorer(false));
       sideHomeBtn?.addEventListener('click', showHome);
-      sideExplorerBtn?.addEventListener('click', showExplorer);
+      sideExplorerBtn?.addEventListener('click', () => showExplorer(false));
 
       // Collapsible slider panel toggle via top-right arrow or header click
       sheetHandle?.addEventListener('click', () => {
         bookingBottomSheet?.classList.toggle('collapsed');
-        if(bookingBottomSheet?.classList.contains('collapsed')) {
+        if (bookingBottomSheet?.classList.contains('collapsed')) {
           sliderChevron?.classList.replace('fa-chevron-down', 'fa-chevron-up');
         } else {
           sliderChevron?.classList.replace('fa-chevron-up', 'fa-chevron-down');
@@ -438,7 +633,7 @@
         tab.addEventListener('click', () => {
           const viewName = tab.dataset.view;
           roleTabs.forEach(t => {
-            if(t.dataset.view === viewName) t.classList.add('active');
+            if (t.dataset.view === viewName) t.classList.add('active');
             else t.classList.remove('active');
           });
 
@@ -449,24 +644,39 @@
       });
     })();
 
-    // Profile Dropdown & Dynamic Initial Logic
+    // Profile Dropdown, Greeting & Dynamic Initial Logic
     (function () {
       const profileBtn = document.getElementById('profileBtn');
       const profileDropdown = document.getElementById('profileDropdown');
       const dropdownAvatar = document.getElementById('dropdownAvatar');
       const dropdownUserName = document.getElementById('dropdownUserName');
       const logoutBtn = document.getElementById('logoutBtn');
+      const heroGreeting = document.getElementById('heroGreeting');
 
-      const currentUserName = "David Miller"; 
-      
-      if (dropdownUserName) dropdownUserName.textContent = currentUserName;
-      
-      const firstLetter = currentUserName.charAt(0).toUpperCase();
-      if (profileBtn) profileBtn.textContent = firstLetter;
-      if (dropdownAvatar) dropdownAvatar.textContent = firstLetter;
+      function syncUserBadge() {
+        let session = null;
+        try { session = JSON.parse(sessionStorage.getItem('goride_demo_session_v1')); } catch {}
+        const currentUserName = session?.name || 'Explorer';
+        const firstLetter = currentUserName.charAt(0).toUpperCase();
+
+        if (dropdownUserName) dropdownUserName.textContent = currentUserName;
+        if (profileBtn) profileBtn.textContent = firstLetter;
+        if (dropdownAvatar) dropdownAvatar.textContent = firstLetter;
+
+        if (heroGreeting) {
+          const hr = new Date().getHours();
+          const part = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+          heroGreeting.innerHTML = `${part},<br><span></span>`;
+          heroGreeting.querySelector('span').textContent = currentUserName;
+        }
+      }
+
+      syncUserBadge();
+      window.addEventListener('focus', syncUserBadge);
 
       profileBtn?.addEventListener('click', (e) => {
         e.stopPropagation();
+        syncUserBadge();
         const isHidden = profileDropdown.classList.contains('hidden');
         if (isHidden) {
           profileDropdown.classList.remove('hidden');
@@ -485,9 +695,13 @@
       });
 
       logoutBtn?.addEventListener('click', () => {
-        alert("Logged out successfully from local storage demo.");
-        profileDropdown.classList.add('hidden');
-        profileBtn?.setAttribute('aria-expanded', 'false');
+        const realLogout = document.getElementById('gorideLogout');
+        if (realLogout) {
+          realLogout.click();
+        } else {
+          sessionStorage.removeItem('goride_demo_session_v1');
+          location.reload();
+        }
       });
     })();
   </script>

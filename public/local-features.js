@@ -16,7 +16,11 @@
   style.textContent = `
     #gorideLoginCover{
       position:fixed;inset:0;z-index:9999;
-      background:rgba(8,17,32,.94);
+      background:
+        radial-gradient(85% 55% at 20% 15%, rgba(124,93,250,0.42), transparent 60%),
+        radial-gradient(75% 50% at 85% 20%, rgba(224,142,216,0.32), transparent 60%),
+        rgba(19,15,48,0.88);
+      backdrop-filter:blur(12px);
       display:flex;align-items:flex-start;justify-content:center;
       overflow-y:auto;overflow-x:hidden;
       padding:12px;
@@ -31,23 +35,26 @@
       overscroll-behavior:contain;
       -webkit-overflow-scrolling:touch;
       margin:auto 0;
-      background:#fff;border-radius:22px;padding:28px;
-      box-shadow:0 25px 80px #0006;color:#172238;
+      background:rgba(255,255,255,0.94);
+      backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,0.95);
+      border-radius:24px;padding:28px;
+      box-shadow:0 28px 80px rgba(17,12,48,0.45);color:#191642;
     }
     #gorideLoginCard input[type="file"]{font-size:13px;padding:9px}
     #gorideLoginCard button{flex-shrink:0}
-    #gorideLoginCard h2{margin:0 0 8px;font-size:27px}
-    #gorideLoginCard p{color:#667085;line-height:1.5}
-    #gorideLoginCard label{display:block;font-weight:700;margin:14px 0 6px;font-size:13px}
-    #gorideLoginCard input,#gorideLoginCard select{width:100%;padding:13px;border:1px solid #d7dce5;border-radius:10px;font:inherit;background:white}
-    #gorideLoginCard button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:11px;background:#1769e0;color:white;font-weight:800;font-size:15px}
+    #gorideLoginCard h2{margin:0 0 8px;font-size:27px;color:#191642}
+    #gorideLoginCard p{color:#5f5d84;line-height:1.5}
+    #gorideLoginCard label{display:block;font-weight:700;margin:14px 0 6px;font-size:13px;color:#3d3966}
+    #gorideLoginCard input,#gorideLoginCard select{width:100%;padding:13px;border:1px solid rgba(98,84,196,0.22);border-radius:12px;font:inherit;background:#fff;color:#191642}
+    #gorideLoginCard button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:999px;background:linear-gradient(95deg,#6b48f7,#4824ce);color:white;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 10px 24px rgba(72,36,206,0.34)}
     #gorideLoginNote{font-size:12px!important;margin-bottom:0}
-    #gorideSessionBar{display:flex;align-items:center;gap:10px;font-size:12px;color:#667085}
-    #gorideLogout{border:1px solid #d8deea;border-radius:9px;padding:7px 10px;background:#fff;color:#24324a;font-weight:700}
+    #gorideSessionBar{display:flex;align-items:center;gap:10px;font-size:12px;color:#5f5d84}
+    #gorideLogout{border:1px solid rgba(98,84,196,0.22);border-radius:999px;padding:7px 12px;background:rgba(255,255,255,0.86);color:#191642;font-weight:700;cursor:pointer}
     #gorideLocationTools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
-    #gorideLocationTools button{border:0;border-radius:9px;padding:10px 13px;background:#1769e0;color:white;font-weight:700}
-    #gorideGpsStatus{font-size:12px;color:#667085}
-    #gorideLiveMap,#gorideDriverMap{height:330px;width:100%;border-radius:14px;overflow:hidden;background:#e9edf2;z-index:1}
+    #gorideLocationTools button{border:0;border-radius:999px;padding:10px 15px;background:linear-gradient(95deg,#6b48f7,#4824ce);color:white;font-weight:700;cursor:pointer}
+    #gorideGpsStatus{font-size:12px;color:#5f5d84}
+    #gorideLiveMap,#gorideDriverMap{height:330px;width:100%;border-radius:14px;overflow:hidden;background:#e8e6f8;z-index:1}
     .goride-map-panel{margin-bottom:16px}
     .map-art{height:auto!important;min-height:0!important;background:transparent!important}
     .map-art>.map-grid,.map-art>.road,.map-art>.map-label,.map-art>.driver-marker,.map-art>.you-marker,.map-art>.map-legend{display:none!important}
@@ -58,7 +65,7 @@
   const cover = document.createElement('div');
   cover.id = 'gorideLoginCover';
   cover.innerHTML = `<form id="gorideLoginCard">
-    <div style="font-size:13px;font-weight:800;letter-spacing:2px;color:#1769e0;margin-bottom:14px">GORIDE</div>
+    <div style="font-size:13px;font-weight:800;letter-spacing:2px;color:#5531e8;margin-bottom:14px">GORIDE</div>
     <h2>Welcome aboard</h2>
     <p>Sign in to continue to GoRide.</p>
     <label for="grName">Full name</label>
@@ -75,7 +82,7 @@
     </select>
 
     <div id="grDriverFields" hidden>
-      <p style="font-weight:800;margin-top:18px;color:#1769e0">Driver registration details</p>
+      <p style="font-weight:800;margin-top:18px;color:#5531e8">Driver registration details</p>
 
       <label for="grLicense">Driving licence number</label>
       <input id="grLicense" maxlength="40" placeholder="Enter licence number">
@@ -400,6 +407,9 @@
 
       maps.push({ map, role: def.role });
       setTimeout(() => map.invalidateSize(), 300);
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => map.invalidateSize()).observe(el);
+      }
     });
 
     if ($('gorideLocate')) $('gorideLocate').addEventListener('click', locateMe);
@@ -436,8 +446,8 @@
         const isDriver = person.role === 'driver';
         const marker = L.circleMarker([person.lat, person.lng], {
           radius: 9,
-          color: isDriver ? '#16834a' : '#1769e0',
-          fillColor: isDriver ? '#20b66a' : '#4389f5',
+          color: isDriver ? '#16a37a' : '#5531e8',
+          fillColor: isDriver ? '#20c48e' : '#7252f7',
           fillOpacity: 0.95,
           weight: 2
         }).addTo(map);

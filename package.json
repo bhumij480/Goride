@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "dev": "node server.js",
+    "build": "node --check server.js && node --check public/app.js && node --check public/local-features.js",
+    "lint": "node --check server.js && node --check public/app.js && node --check public/local-features.js",
     "start": "node server.js"
   }
 }
